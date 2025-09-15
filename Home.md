@@ -79,5 +79,35 @@ This is the **high-level migration map**. In practice:
 |                       | z/OSMF                               | Web mgmt console                  | **AWS Console, AWS Systems Manager**                                                             |
 
 ---
+## What is **Parallel Sysplex**?
+
+* An **IBM mainframe clustering technology** (introduced in the 1990s).
+* Allows multiple IBM z/OS mainframes to work together as a **single logical system**.
+* Uses **Coupling Facility (CF)** hardware/software to share data, maintain cache coherence, and ensure workload balancing.
+* Key benefits:
+
+  * **High Availability (HA)** – if one system fails, others continue processing.
+  * **Scalability** – can scale horizontally by adding more mainframe systems.
+  * **Workload Balancing** – transparent distribution of jobs and transactions.
+  * **Data Sharing** – DB2, CICS, IMS can be shared across systems.
+
+---
+
+## In AWS / Rocket Context
+
+* **Rocket PAC (Parallel Application Clustering)** is inspired by the **Parallel Sysplex** idea but **implemented in Rocket Enterprise Server** for distributed/cloud systems.
+* On AWS:
+
+  * You don’t have a “Coupling Facility” like IBM’s.
+  * Instead, you build **multi-node Rocket servers** with **shared storage (EFS/FSx)** and **AWS networking** to provide HA.
+  * Load balancing and failover are handled by **ELB + Route 53 + Auto Scaling**.
+
+---
+
+* **Parallel Sysplex = IBM mainframe clustering technology**.
+* **Rocket PAC = Rocket’s way of giving Sysplex-like clustering in non-mainframe environments (including AWS)**.
+
+---
+
 
 
