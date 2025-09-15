@@ -109,5 +109,54 @@ This is the **high-level migration map**. In practice:
 
 ---
 
+## Region in Mainframe Context
+
+On **IBM mainframes** (z/OS):
+
+* A **region** is basically a **separate address space** where jobs or subsystems (like CICS, IMS, DB2) run.
+* Each region has its own memory, security context, and resources.
+* Example:
+
+  * **CICS Region** → runs online transactions.
+  * **Batch Region** → executes batch jobs.
+  * **IMS Region** → runs IMS transactions.
+
+---
+
+##  Region in **Micro Focus (Enterprise Server / Enterprise Developer)**
+
+When mainframe workloads are migrated or rehosted on **Micro Focus Enterprise Server (MFES)**:
+
+* A **region** is the Micro Focus equivalent of a mainframe execution environment.
+* It mimics mainframe regions such as **CICS, IMS, JCL batch regions**.
+* Each region provides services like transaction handling, job scheduling, security, and comms.
+* Multiple regions can run on the same MF Enterprise Server instance, just like multiple regions on a mainframe.
+
+---
+
+### Examples in Micro Focus:
+
+* **CICS Region (Micro Focus)** → runs COBOL/CICS applications.
+* **JES Region** → handles batch jobs submitted with JCL.
+* **IMS Region** → supports migrated IMS apps.
+* **MQ/Comms Regions** → provide messaging or integration.
+
+---
+
+##  In AWS Context
+
+* When deploying **Micro Focus Enterprise Server on AWS (EC2)**, you set up **regions** for different workloads:
+
+  * A **CICS region** to handle online transactions.
+  * A **batch region** for nightly JCL jobs.
+  * Regions can be clustered (PAC) for HA.
+* These regions are managed using **MF Directory Server**, which is like a control plane.
+
+---
+
+* **Mainframe Region** = address space for workload.
+* **Micro Focus Region** = software construct that emulates mainframe regions (CICS, IMS, Batch) in distributed/cloud environments.
+
+
 
 
